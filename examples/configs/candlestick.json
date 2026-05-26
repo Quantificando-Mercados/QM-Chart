@@ -1,0 +1,28 @@
+{
+  "chart_type": "candlestick",
+  "title": "OHLC de Ejemplo",
+  "data": {
+    "source": "../data/sample_ohlc.csv",
+    "source_type": "csv",
+    "date_columns": ["date"]
+  },
+  "mapping": {
+    "x": "date",
+    "open": "open",
+    "high": "high",
+    "low": "low",
+    "close": "close"
+  },
+  "layout": {
+    "xaxis_title": "Fecha",
+    "yaxis_title": "Precio"
+  },
+  "theme": {
+    "name": "financial_dark"
+  },
+  "export": {
+    "output_dir": "../outputs",
+    "filename": "candlestick",
+    "formats": ["html", "json"]
+  }
+}

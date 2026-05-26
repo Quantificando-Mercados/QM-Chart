@@ -1,0 +1,36 @@
+chart_type: line
+title: Comparación Temática de Benchmark
+subtitle: Configuración YAML con sobrescrituras de tema
+data:
+  source: ../data/sample_timeseries.csv
+  source_type: csv
+  date_columns:
+    - date
+mapping:
+  x: date
+  y:
+    - value
+    - benchmark
+layout:
+  xaxis_title: Fecha
+  yaxis_title: Nivel del Índice
+  legend_position: top
+theme:
+  name: qm_dark
+  accent_color: "#ffd166"
+  color_sequence:
+    - "#00d4ff"
+    - "#ffd166"
+    - "#31d07f"
+export:
+  output_dir: ../outputs
+  filename: themed_chart
+  formats:
+    - html
+    - svg
+    - json
+metadata:
+  source: examples/data/sample_timeseries.csv
+  tags:
+    - ejemplo
+    - yaml

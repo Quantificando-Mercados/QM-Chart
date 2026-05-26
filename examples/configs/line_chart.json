@@ -1,0 +1,32 @@
+{
+  "chart_type": "line",
+  "title": "Serie de Tiempo de Ejemplo",
+  "subtitle": "Gráfico de líneas guiado por configuración",
+  "data": {
+    "source": "../data/sample_timeseries.csv",
+    "source_type": "csv",
+    "date_columns": ["date"]
+  },
+  "mapping": {
+    "x": "date",
+    "y": "value"
+  },
+  "layout": {
+    "xaxis_title": "Fecha",
+    "yaxis_title": "Valor",
+    "legend_position": "right"
+  },
+  "theme": {
+    "name": "financial_dark"
+  },
+  "export": {
+    "output_dir": "../outputs",
+    "filename": "line_chart",
+    "formats": ["html", "png", "json"]
+  },
+  "metadata": {
+    "source": "examples/data/sample_timeseries.csv",
+    "created_by": "Ejemplos de QM Chart",
+    "tags": ["ejemplo", "linea"]
+  }
+}

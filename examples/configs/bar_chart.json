@@ -1,0 +1,25 @@
+{
+  "chart_type": "bar",
+  "title": "Asignación de Ejemplo",
+  "data": {
+    "source": "../data/sample_categories.csv",
+    "source_type": "csv"
+  },
+  "mapping": {
+    "x": "category",
+    "y": "value",
+    "text": "value"
+  },
+  "layout": {
+    "xaxis_title": "Categoría",
+    "yaxis_title": "Peso (%)"
+  },
+  "theme": {
+    "name": "default_light"
+  },
+  "export": {
+    "output_dir": "../outputs",
+    "filename": "bar_chart",
+    "formats": ["html", "json"]
+  }
+}

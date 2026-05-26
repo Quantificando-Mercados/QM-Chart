@@ -1,0 +1,25 @@
+{
+  "chart_type": "heatmap",
+  "title": "Puntajes Sectoriales",
+  "data": {
+    "source": "../data/sample_heatmap.csv",
+    "source_type": "csv"
+  },
+  "mapping": {
+    "x": "month",
+    "y": "sector",
+    "values": "score"
+  },
+  "layout": {
+    "xaxis_title": "Mes",
+    "yaxis_title": "Sector"
+  },
+  "theme": {
+    "name": "default_dark"
+  },
+  "export": {
+    "output_dir": "../outputs",
+    "filename": "heatmap",
+    "formats": ["html", "json"]
+  }
+}

@@ -3,6 +3,10 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# Sphinx Doc
+docs/_build/
+docs/build/
+
 # C extensions
 *.so
 
@@ -205,6 +209,14 @@ tempCodeRunnerFile.py
 
 # Ruff stuff:
 .ruff_cache/
+
+# QM Chart generated examples
+examples/outputs/*
+!examples/outputs/.gitkeep
+
+# macOS / IDE
+.DS_Store
+.idea/
 
 # PyPI configuration file
 .pypirc

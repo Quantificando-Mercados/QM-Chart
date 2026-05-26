@@ -1,0 +1,26 @@
+{
+  "chart_type": "scatter",
+  "title": "Valor vs Benchmark",
+  "data": {
+    "source": "../data/sample_timeseries.csv",
+    "source_type": "csv",
+    "date_columns": ["date"]
+  },
+  "mapping": {
+    "x": "benchmark",
+    "y": "value",
+    "text": "date"
+  },
+  "layout": {
+    "xaxis_title": "Benchmark",
+    "yaxis_title": "Valor"
+  },
+  "theme": {
+    "name": "financial_light"
+  },
+  "export": {
+    "output_dir": "../outputs",
+    "filename": "scatter_chart",
+    "formats": ["html", "json"]
+  }
+}
