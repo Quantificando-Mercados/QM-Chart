@@ -11,7 +11,9 @@ from qm_chart.data.loaders import load_csv, load_data_from_config, load_inline_d
 def test_load_csv(examples_dir: Path) -> None:
     """Valida que un CSV de ejemplo se cargue con columnas y filas esperadas."""
 
-    data = load_csv(examples_dir / "data" / "sample_timeseries.csv", date_columns=["date"])
+    data = load_csv(
+        examples_dir / "data" / "sample_timeseries.csv", date_columns=["date"]
+    )
 
     assert list(data.columns) == ["date", "value", "benchmark", "category"]
     assert len(data) == 8

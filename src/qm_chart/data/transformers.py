@@ -15,7 +15,9 @@ def select_columns(data: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
 
     missing = [column for column in columns if column not in data.columns]
     if missing:
-        raise DataValidationError(f"No se pueden seleccionar columnas faltantes: {', '.join(missing)}")
+        raise DataValidationError(
+            f"No se pueden seleccionar columnas faltantes: {', '.join(missing)}"
+        )
     return data.loc[:, columns].copy()
 
 
@@ -25,11 +27,15 @@ def rename_columns(data: pd.DataFrame, columns: dict[str, str]) -> pd.DataFrame:
     return data.rename(columns=columns)
 
 
-def filter_rows(data: pd.DataFrame, field: str, operator: str, value: Any) -> pd.DataFrame:
+def filter_rows(
+    data: pd.DataFrame, field: str, operator: str, value: Any
+) -> pd.DataFrame:
     """Filtra filas con un conjunto pequeño de operadores comunes."""
 
     if field not in data.columns:
-        raise DataValidationError(f"No se puede filtrar por una columna faltante: {field}")
+        raise DataValidationError(
+            f"No se puede filtrar por una columna faltante: {field}"
+        )
 
     series = data[field]
     if operator in {"eq", "=="}:
@@ -79,8 +85,12 @@ def sort_data(
     columns = [by] if isinstance(by, str) else by
     missing = [column for column in columns if column not in data.columns]
     if missing:
-        raise DataValidationError(f"No se puede ordenar por columnas faltantes: {', '.join(missing)}")
-    descending = order == SortOrder.DESCENDING or str(order) == SortOrder.DESCENDING.value
+        raise DataValidationError(
+            f"No se puede ordenar por columnas faltantes: {', '.join(missing)}"
+        )
+    descending = (
+        order == SortOrder.DESCENDING or str(order) == SortOrder.DESCENDING.value
+    )
     return data.sort_values(columns, ascending=not descending)
 
 
@@ -99,7 +109,9 @@ def aggregate_data(
     try:
         grouped = data.groupby(group_columns, dropna=False)[value_columns].agg(agg_name)
     except Exception as exc:  # noqa: BLE001 - normaliza errores de transformación.
-        raise DataValidationError(f"No se pudieron agregar datos con el método '{agg_name}'.") from exc
+        raise DataValidationError(
+            f"No se pudieron agregar datos con el método '{agg_name}'."
+        ) from exc
     return grouped.reset_index()
 
 
@@ -139,5 +151,7 @@ def apply_transformations(
                 method=transformation.get("method", AggregationMethod.SUM),
             )
         else:
-            raise DataValidationError(f"Tipo de transformación no compatible: {transform_type}")
+            raise DataValidationError(
+                f"Tipo de transformación no compatible: {transform_type}"
+            )
     return result

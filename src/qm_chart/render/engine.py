@@ -95,7 +95,9 @@ class ChartRenderEngine:
         try:
             figure = builder.build(data, config, theme)
         except Exception as exc:  # noqa: BLE001 - normaliza errores del constructor.
-            raise ChartRenderError(f"No se pudo renderizar el gráfico {config.chart_type.value}.") from exc
+            raise ChartRenderError(
+                f"No se pudo renderizar el gráfico {config.chart_type.value}."
+            ) from exc
 
         theme.apply_to_figure(figure)
         self._apply_layout(figure, config)
@@ -106,7 +108,9 @@ class ChartRenderEngine:
             output_formats.append(ExportFormat.JSON)
 
         output_dir = self._resolve_output_dir(config, context)
-        filename = config.export.filename or slugify(config.title, fallback=config.chart_type.value)
+        filename = config.export.filename or slugify(
+            config.title, fallback=config.chart_type.value
+        )
 
         for output_format in output_formats:
             if output_format is ExportFormat.JSON:

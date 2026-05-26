@@ -15,8 +15,12 @@ class HeatmapChartBuilder(BaseChartBuilder):
         mapping = config.mapping
         row = mapping.index or mapping.y
         column = mapping.columns or mapping.x
-        values = mapping.values[0] if isinstance(mapping.values, list) else mapping.values
-        pivot = data.pivot_table(index=row, columns=column, values=values, aggfunc="mean")
+        values = (
+            mapping.values[0] if isinstance(mapping.values, list) else mapping.values
+        )
+        pivot = data.pivot_table(
+            index=row, columns=column, values=values, aggfunc="mean"
+        )
         return go.Figure(
             data=[
                 go.Heatmap(

@@ -40,7 +40,9 @@ def load_excel(
 
     try:
         parse_dates_arg = date_columns if parse_dates and date_columns else None
-        return pd.read_excel(path, sheet_name=sheet_name or 0, parse_dates=parse_dates_arg)
+        return pd.read_excel(
+            path, sheet_name=sheet_name or 0, parse_dates=parse_dates_arg
+        )
     except Exception as exc:  # noqa: BLE001 - normaliza errores del cargador.
         raise DataLoadError(f"No se pudieron cargar datos Excel desde {path}") from exc
 
@@ -105,7 +107,9 @@ def load_data_from_config(
         elif config.source_type is DataSourceType.JSON:
             data = load_json(source_path)
         else:
-            raise DataLoadError(f"Tipo de origen de datos no compatible: {config.source_type}")
+            raise DataLoadError(
+                f"Tipo de origen de datos no compatible: {config.source_type}"
+            )
 
     data = apply_filters(data, config.filters)
     data = apply_transformations(data, config.transformations)

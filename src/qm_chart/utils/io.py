@@ -40,7 +40,9 @@ def load_structured_file(path: str | Path) -> dict[str, Any]:
         raise ConfigurationError(f"Configuración JSON inválida: {file_path}") from exc
 
     if not isinstance(value, dict):
-        raise ConfigurationError("La configuración del gráfico debe ser un mapeo/objeto.")
+        raise ConfigurationError(
+            "La configuración del gráfico debe ser un mapeo/objeto."
+        )
     return value
 
 

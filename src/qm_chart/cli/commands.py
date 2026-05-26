@@ -27,7 +27,9 @@ def register_commands(app: typer.Typer) -> None:
 
     @app.command("render")
     def render_command(
-        config_path: Path = typer.Argument(..., help="Ruta a una configuración de gráfico JSON o YAML."),
+        config_path: Path = typer.Argument(
+            ..., help="Ruta a una configuración de gráfico JSON o YAML."
+        ),
         output_dir: Path | None = typer.Option(
             None,
             "--output-dir",
@@ -65,7 +67,9 @@ def register_commands(app: typer.Typer) -> None:
 
     @app.command("validate")
     def validate_command(
-        config_path: Path = typer.Argument(..., help="Ruta a una configuración de gráfico JSON o YAML."),
+        config_path: Path = typer.Argument(
+            ..., help="Ruta a una configuración de gráfico JSON o YAML."
+        ),
     ) -> None:
         """Valida una configuración de gráfico y sus columnas de datos mapeadas."""
 

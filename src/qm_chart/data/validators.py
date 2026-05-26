@@ -14,7 +14,9 @@ def require_columns(data: pd.DataFrame, columns: list[str]) -> None:
 
     missing = [column for column in columns if column and column not in data.columns]
     if missing:
-        raise MissingColumnError(f"Faltan columnas de datos requeridas: {', '.join(missing)}")
+        raise MissingColumnError(
+            f"Faltan columnas de datos requeridas: {', '.join(missing)}"
+        )
 
 
 def _mapping_columns(config: ChartConfig) -> list[str]:

@@ -7,7 +7,9 @@ from pathlib import Path
 from qm_chart.render.engine import ChartRenderEngine
 
 
-def test_render_engine_outputs_html_and_metadata(examples_dir: Path, tmp_path: Path) -> None:
+def test_render_engine_outputs_html_and_metadata(
+    examples_dir: Path, tmp_path: Path
+) -> None:
     """Valida que ChartRenderEngine renderice HTML, metadatos y datos de resultado."""
 
     result = ChartRenderEngine().render(

@@ -1,5 +1,6 @@
 # Comprueba que la API pública del paquete se pueda importar desde la raíz.
 
+
 def test_import_package() -> None:
     """Valida versión pública y disponibilidad de render_chart."""
 

@@ -20,7 +20,9 @@ def export_svg(
 
     output_path = ensure_parent(path)
     try:
-        figure.write_image(output_path, format="svg", scale=scale, width=width, height=height)
+        figure.write_image(
+            output_path, format="svg", scale=scale, width=width, height=height
+        )
     except Exception as exc:  # noqa: BLE001 - normaliza errores del exportador.
         raise ExportError(
             "No se pudo exportar SVG. Asegura que kaleido y sus dependencias de tiempo de ejecución estén instaladas."

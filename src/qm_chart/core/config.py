@@ -41,9 +41,13 @@ class DataConfig(QMBaseModel):
 
         if self.source_type is DataSourceType.INLINE:
             if self.inline_data is None and self.source is None:
-                raise ValueError("Los datos embebidos requieren 'inline_data' o un objeto source.")
+                raise ValueError(
+                    "Los datos embebidos requieren 'inline_data' o un objeto source."
+                )
         elif not self.source:
-            raise ValueError(f"El origen de datos es requerido para datos '{self.source_type.value}'.")
+            raise ValueError(
+                f"El origen de datos es requerido para datos '{self.source_type.value}'."
+            )
         return self
 
 
@@ -161,11 +165,15 @@ class ChartConfig(QMBaseModel):
             self._require_mapping("y", mapping.y)
         elif self.chart_type is ChartType.HISTOGRAM:
             if mapping.x is None and mapping.y is None:
-                raise ValueError("Los histogramas requieren al menos mapping.x o mapping.y.")
+                raise ValueError(
+                    "Los histogramas requieren al menos mapping.x o mapping.y."
+                )
         elif self.chart_type is ChartType.HEATMAP:
             self._require_mapping("values", mapping.values)
             if not ((mapping.x and mapping.y) or (mapping.index and mapping.columns)):
-                raise ValueError("Los mapas de calor requieren mapping.values más x/y o index/columns.")
+                raise ValueError(
+                    "Los mapas de calor requieren mapping.values más x/y o index/columns."
+                )
         elif self.chart_type is ChartType.CANDLESTICK:
             for field_name in ("x", "open", "high", "low", "close"):
                 self._require_mapping(field_name, getattr(mapping, field_name))
