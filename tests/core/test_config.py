@@ -1,3 +1,5 @@
+# Comprueba la carga y validación de configuraciones JSON/YAML y errores semánticos.
+
 from __future__ import annotations
 
 import json
@@ -12,6 +14,8 @@ from qm_chart.render.engine import load_chart_config, validate_config
 
 
 def test_config_loading_from_json(examples_dir: Path) -> None:
+    """Valida que una configuración JSON de ejemplo se cargue como ChartConfig."""
+
     config = load_chart_config(examples_dir / "configs" / "line_chart.json")
 
     assert isinstance(config, ChartConfig)
@@ -20,6 +24,8 @@ def test_config_loading_from_json(examples_dir: Path) -> None:
 
 
 def test_config_loading_from_yaml(examples_dir: Path) -> None:
+    """Valida que una configuración YAML de ejemplo preserve tipo de gráfico y tema."""
+
     config = load_chart_config(examples_dir / "configs" / "themed_chart.yaml")
 
     assert config.chart_type is ChartType.LINE
@@ -27,6 +33,8 @@ def test_config_loading_from_yaml(examples_dir: Path) -> None:
 
 
 def test_invalid_chart_type(tmp_path: Path) -> None:
+    """Valida que un tipo de gráfico desconocido produzca un error de configuración."""
+
     path = tmp_path / "invalid.json"
     path.write_text(
         json.dumps(
@@ -45,6 +53,8 @@ def test_invalid_chart_type(tmp_path: Path) -> None:
 
 
 def test_missing_column_validation(tmp_path: Path) -> None:
+    """Valida que se reporte un error cuando el mapeo referencia columnas ausentes."""
+
     data_path = tmp_path / "data.csv"
     data_path.write_text("x,y\n1,2\n", encoding="utf-8")
     config_path = tmp_path / "config.json"

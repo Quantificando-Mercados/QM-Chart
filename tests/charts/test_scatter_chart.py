@@ -1,3 +1,5 @@
+# Comprueba que el constructor de gráficos de dispersión produzca una figura Plotly básica.
+
 from __future__ import annotations
 
 import pandas as pd
@@ -8,6 +10,8 @@ from qm_chart.themes.registry import default_theme_registry
 
 
 def test_scatter_chart_builder() -> None:
+    """Valida que ScatterChartBuilder cree una figura con una serie de datos."""
+
     config = ChartConfig.model_validate(
         {
             "chart_type": "scatter",

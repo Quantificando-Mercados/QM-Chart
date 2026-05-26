@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 project = "QM Chart"
 author = "Quantificando Mercados"
 copyright = "2026, Quantificando Mercados"
-release = "0.1.0"
+release = "0.1.1"
 
 extensions = [
     "sphinx.ext.autodoc",

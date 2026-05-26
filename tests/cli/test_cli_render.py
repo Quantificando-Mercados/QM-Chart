@@ -1,3 +1,5 @@
+# Comprueba que el comando CLI de renderizado genere los archivos de salida esperados.
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -8,6 +10,8 @@ from qm_chart.cli.app import app
 
 
 def test_cli_render(examples_dir: Path, tmp_path: Path) -> None:
+    """Valida que `qm-chart render` escriba HTML y metadatos JSON."""
+
     result = CliRunner().invoke(
         app,
         [
